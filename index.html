@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muadzinul Ummah | Content Creator, Video Editor, Visual Designer</title>
+<meta name="description" content="Portofolio Muadzinul Ummah: Content Creator, Video Editor, dan Visual Designer berbasis Yogyakarta.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Efek global: progress bar, cursor glow, background orbs ===== -->
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ===== 1. NAVBAR ===== -->
+<header class="nav" id="nav">
+  <a class="logo" href="#home"><span>MU</span>MUADZINUL</a>
+  <nav class="menu" id="menu" aria-label="Navigasi utama">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#works">Works</a>
+    <a href="#idcard">ID Card</a><a href="#achievements">Achievements</a><a href="#video">Video</a>
+    <a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ===== 2. HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="chip"><b></b>PERSONAL PORTFOLIO</span>
+    <h1><span class="rv">MUADZINUL</span><span class="rv grad">UMMAH</span></h1>
+    <p class="role">Content Creator | Video Editor | Visual Designer</p>
+    <p class="tag">Turning ideas into engaging visual stories.</p>
+    <div class="btns">
+      <a class="btn primary" href="#works">View My Works &rarr;</a>
+      <a class="btn ghost" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <i class="ring r1"></i><i class="ring r2"></i>
+    <i class="shape sq"></i><i class="shape tri"></i><i class="shape dot"></i>
+    <!-- GANTI FOTO PROFIL di atribut src berikut -->
+    <div class="frame" id="tilt">
+      <img src="https://i.ibb.co.com/nNyzJKfg/Chat-GPT-Image-10-Jun-2026-11-40-04.png" alt="Foto profil Muadzinul Ummah">
+    </div>
+    <span class="float f1">🎬 Video Editor</span>
+    <span class="float f2">🎨 Visual Designer</span>
+    <span class="float f3">📱 Content Creator</span>
+  </div>
+</section>
+
+<!-- ===== 3. ABOUT ME ===== -->
+<section class="sec" id="about">
+  <div class="head rev"><small>Siapa saya</small><h2>ABOUT ME</h2></div>
+  <p class="lead rev">Saya adalah mahasiswa Universitas Muhammadiyah Yogyakarta yang memiliki minat di bidang content creation, video editing, desain visual, dan media sosial. Saya berpengalaman dalam membuat dan mengelola konten untuk kebutuhan publikasi, dokumentasi kegiatan, media sosial organisasi, serta proyek kreatif secara freelance.</p>
+  <div class="grid4">
+    <article class="glass rev"><span class="ico">🎬</span><h3>Video Editing</h3><p>Mengedit video pendek, dokumentasi acara, vlog, reels, dan konten media sosial.</p></article>
+    <article class="glass rev"><span class="ico">📸</span><h3>Content Creation</h3><p>Membuat konsep dan produksi konten untuk Instagram, TikTok, dan publikasi digital.</p></article>
+    <article class="glass rev"><span class="ico">🎨</span><h3>Visual Design</h3><p>Membuat desain feed, poster, id card, banner, dan kebutuhan publikasi visual.</p></article>
+    <article class="glass rev"><span class="ico">📣</span><h3>Social Media</h3><p>Mengelola konten, publikasi, dan komunikasi visual untuk organisasi maupun acara.</p></article>
+  </div>
+</section>
+
+<!-- ===== 4. TOOLS & SKILLS ===== -->
+<section class="sec alt" id="skills">
+  <div class="head rev"><small>Kemampuan</small><h2>TOOLS &amp; SKILLS</h2></div>
+  <div class="marquee" id="marquee"></div>
+  <h3 class="sub rev">Tools</h3>
+  <div class="pills rev" id="tools"></div>
+  <h3 class="sub rev">Skills</h3>
+  <div class="pills rev" id="skillList"></div>
+</section>
+
+<!-- ===== 5. SELECTED WORKS ===== -->
+<section class="sec" id="works">
+  <div class="head rev"><small>Portfolio</small><h2>SELECTED WORKS</h2><p>A collection of social media design, poster, banner, and digital content projects.</p></div>
+  <div class="filters rev" id="filters">
+    <button class="on" data-f="All">All</button><button data-f="Feed Instagram">Feed Instagram</button>
+    <button data-f="Poster">Poster</button><button data-f="Banner">Banner</button>
+    <button data-f="ID Card">ID Card</button><button data-f="Video">Video</button>
+  </div>
+  <div class="cards" id="workGrid"></div>
+</section>
+
+<!-- ===== 6. SOCIAL MEDIA DESIGN ===== -->
+<section class="sec alt" id="social">
+  <div class="head rev"><small>Feed &amp; Carousel</small><h2>SOCIAL MEDIA DESIGN</h2><p>Feed Instagram, carousel content, and digital publication design.</p></div>
+  <p class="lead rev">Koleksi desain feed Instagram yang dibuat untuk kebutuhan publikasi, promosi, dan komunikasi visual. Fokus utama pada konsistensi visual, keterbacaan informasi, dan penyesuaian desain dengan identitas audiens serta platform media sosial.</p>
+  <div class="masonry" id="socialGrid"></div>
+</section>
+
+<!-- ===== 7. POSTER & BANNER ===== -->
+<section class="sec" id="poster">
+  <div class="head rev"><small>Publikasi</small><h2>POSTER &amp; BANNER DESIGN</h2><p>Visual publication for events, campaigns, and organization needs.</p></div>
+  <p class="lead rev">Berbagai karya poster dan banner yang dibuat untuk kebutuhan acara, publikasi kegiatan, serta promosi visual. Setiap desain dibuat dengan memperhatikan hierarki informasi, komposisi visual, dan daya tarik tampilan agar pesan dapat tersampaikan dengan jelas.</p>
+  <div class="masonry" id="posterGrid"></div>
+</section>
+
+<!-- ===== 8. ID CARD DESIGN ===== -->
+<section class="sec alt" id="idcard">
+  <div class="head rev"><small>Identitas</small><h2>ID CARD DESIGN</h2><p>Identity design for organizations, events, committees, and professional activities.</p></div>
+  <p class="lead rev">Kumpulan desain ID card yang dibuat untuk kebutuhan identitas personal, kepanitiaan, organisasi, komunitas, dan acara. Tampilkan desain secara utuh agar komposisi, tipografi, warna, serta informasi pada setiap ID card dapat terlihat jelas.</p>
+  <div class="cards" id="idGrid"></div>
+</section>
+
+<!-- ===== 9. ACHIEVEMENTS & RECOGNITION ===== -->
+<section class="sec" id="achievements">
+  <div class="head rev"><small>Pencapaian</small><h2>ACHIEVEMENTS &amp; RECOGNITION</h2><p>Moments, milestones, and achievements along my creative and professional journey.</p></div>
+  <p class="lead rev">Bagian ini menjadi galeri dokumentasi prestasi, penghargaan, sertifikat, pencapaian, dan pengalaman penting. Foto-foto prestasi menjadi bukti perjalanan dan perkembangan diri.</p>
+  <div class="ach">
+    <div class="masonry cols2" id="achGrid"></div>
+    <aside class="glass award rev">
+      <span class="trophy">🏆</span>
+      <h3>AICIS 2026</h3>
+      <p class="mut">Annual International Conference on Islamic, Science, and Society</p>
+      <ul class="meta"><li>Kementerian Agama</li><li>2026</li></ul>
+      <p>Menjadi finalis sekaligus meraih 3 Kategori Juara dalam ajang AICIS 2026 (Annual International Conference on Islamic, Science, and Society) di UIN Siber Syekh Nurjati Cirebon.</p>
+      <ul class="medals">
+        <li><b>Juara 2</b> Sinematografi Terbaik</li>
+        <li><b>Juara 2</b> Penyuntingan Terbaik</li>
+        <li><b>Juara 2</b> Paling Kreatif</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 10. VIDEO PROJECTS ===== -->
+<section class="sec alt" id="video">
+  <div class="head rev"><small>Video</small><h2>VIDEO PROJECTS</h2><p>Reels, TikTok, event documentation, and short-form video editing.</p></div>
+  <p class="lead rev">Kumpulan hasil editing video untuk kebutuhan dokumentasi, reels, promosi, dan konten media sosial. Proses editing mencakup pemilihan footage, pemotongan video, penambahan teks/caption, transisi, penyesuaian audio, dan penyusunan alur visual agar konten lebih menarik.</p>
+  <div class="cards" id="videoGrid"></div>
+</section>
+
+<!-- ===== 11. MOTION GRAPHIC ===== -->
+<section class="sec" id="motion">
+  <div class="head rev"><small>Animasi</small><h2>MOTION GRAPHIC</h2><p>Simple animated elements, dynamic captions, and visual storytelling.</p></div>
+  <p class="lead rev">Bagian ini menampilkan kemampuan dalam membuat elemen motion graphic sederhana seperti dynamic caption, text animation, lower-third, pop-up information, animated icon, dan transition untuk meningkatkan kualitas video media sosial.</p>
+  <div class="grid4">
+    <article class="glass mo rev"><div class="demo d1"><span>Caption</span><span>dinamis</span><span>muncul</span></div><h3>Dynamic Caption</h3><p>Caption dinamis untuk membuat video lebih mudah dipahami.</p></article>
+    <article class="glass mo rev"><div class="demo d2"><b>TEXT</b><b>ANIMATION</b></div><h3>Text Animation</h3><p>Animasi teks sederhana untuk menonjolkan informasi penting.</p></article>
+    <article class="glass mo rev"><div class="demo d3"><div><strong>Muadzinul Ummah</strong><small>Video Editor</small></div></div><h3>Lower Third</h3><p>Elemen nama/judul pembicara untuk video talking-head atau dokumentasi.</p></article>
+    <article class="glass mo rev"><div class="demo d4"><i>❤</i><i>💬</i><i>⭐</i></div><h3>Social Media Motion</h3><p>Elemen gerak sederhana untuk reels, TikTok, dan konten promosi.</p></article>
+  </div>
+</section>
+
+<!-- ===== 12. EXPERIENCE ===== -->
+<section class="sec alt" id="experience">
+  <div class="head rev"><small>Perjalanan</small><h2>CREATIVE EXPERIENCE</h2></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- ===== 13. CONTACT ===== -->
+<section class="sec" id="contact">
+  <div class="contact glass rev">
+    <div class="head"><small>Kontak</small><h2>LET’S WORK TOGETHER</h2><p>Available for creative projects, social media content, video editing, and visual design.</p></div>
+    <ul class="clist">
+      <li><span>Email</span><a href="mailto:muadzinulu@gmail.com">muadzinulu@gmail.com</a></li>
+      <li><span>WhatsApp</span><a href="https://wa.me/6289509886851" target="_blank" rel="noopener">089509886851</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/muuulk_" target="_blank" rel="noopener">@muuulk_</a></li>
+      <li><span>TikTok</span><a href="https://www.tiktok.com/@muuul_" target="_blank" rel="noopener">@muuul_</a></li>
+      <li><span>Location</span>Yogyakarta, Indonesia</li>
+    </ul>
+    <div class="btns">
+      <a class="btn primary" href="mailto:muadzinulu@gmail.com">Send Email</a>
+      <a class="btn ghost" href="https://wa.me/6289509886851" target="_blank" rel="noopener">Contact WhatsApp</a>
+      <a class="btn ghost" href="https://www.instagram.com/muuulk_" target="_blank" rel="noopener">View Instagram</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@muuul_" target="_blank" rel="noopener">View TikTok</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== 14. FOOTER ===== -->
+<footer class="foot">
+  <p>© 2026 Muadzinul Ummah. All Rights Reserved.</p>
+  <p class="mut">Content Creator | Video Editor | Visual Designer</p>
+</footer>
+
+<button class="totop" id="totop" aria-label="Kembali ke atas">↑</button>
+
+<!-- Modal untuk lightbox gambar dan video -->
+<div class="modal" id="modal" hidden>
+  <button class="mclose" id="mclose" aria-label="Tutup">✕</button>
+  <button class="mnav prev" id="mprev" aria-label="Sebelumnya">‹</button>
+  <div class="mbody" id="mbody"></div>
+  <button class="mnav next" id="mnext" aria-label="Berikutnya">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
