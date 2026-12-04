@@ -72,6 +72,51 @@ const VIDEOS = [
     v: 'https://drive.google.com/drive/folders/18dQpAgNVMO4ritBUMl1h5ajR6NooxtGk?usp=sharing' }
 ];
 
+// Logo (nama tampil, file)
+const LOGOS = [
+  ['Mkf1SG9x/Logo-Proyek.png', 'Logo Proyek'],
+  ['XZCNdn5c/Logo-Mapro-25.png', 'Logo Mapro 25'],
+  ['8DSy0GG9/Vertikal-6.png', 'Logo Vertikal 6']
+];
+
+// Foto project (21 foto)
+const PHOTOS = [
+  'PGjQBqVQ/IMG-1690-2.png',
+  'xSWd4fmK/IMG-1689.png',
+  'gb1CSXwX/IMG-1688.png',
+  'GfNC9V8w/IMG-1687.png',
+  'm5JXWwTW/IMG-1686.png',
+  'GQDrQZ6H/IMG-1685.png',
+  'd0Y5bGRL/IMG-1684.png',
+  'G37LXsRt/IMG-1682.png',
+  '6c5SJBjz/IMG-1681.png',
+  'pvsvfRZ8/IMG-1680.png',
+  'B5NWrBWn/IMG-1671.jpg',
+  '23pVPCfn/IMG-1670.jpg',
+  'ks2fkM9W/Peragaan-Busana-di-Mal-Berkilau.png',
+  'Mx98Rdb2/Peragaan-Busana-di-Atrium-Malam.png',
+  'G1CMFRg/IMG-1660.jpg',
+  'Hf6Dk96D/IMG-1692.png',
+  'TBt3btrF/IMG-1673.jpg',
+  'N2LMg3B7/3-DA07278-AFF9-4-D63-9-FF2-228-F40-C751-B1.jpg',
+  '1tC2XSgs/48-ED4-DDE-067-D-46-ED-B9-FB-125-A4-EE58-EBF.jpg',
+  'wFKGxc4R/502-D5-BC5-098-B-4799-9-BCD-46-EF56-A9-E6-E5.jpg',
+  'rKtkCgp6/IMG-2851-VSCO.jpg'
+];
+
+// Dokumentasi saat bekerja / berkegiatan. Tambah foto: { im: 'KODE/file.jpg', k: 'nama kegiatan (opsional)', cap: 'keterangan (opsional)' }
+const DOCS = [
+  'gFD7rnGY/b1745783-09cf-4cc7-bc81-d9f91a9506a2-VSCO.jpg',
+  'S4DcPdwP/F5495-C7-B-043-E-46-FC-9531-56207-F2-A9733.jpg',
+  'CCFRcqf/IMG-2789-VSCO.jpg',
+  '1fBFHy4Y/IMG-1672.jpg',
+  'jktJkBPS/IMG-1677.jpg',
+  'GfRt3cNH/IMG-1678.jpg',
+  'svZtS7hp/Whats-App-Image-2026-12-05-at-02-29-27.jpg',
+  's4MSpkM/Whats-App-Image-2026-12-05-at-02-30-09.jpg',
+  'jPb7xFM2/Whats-App-Image-2026-12-05-at-02-29-40.jpg'
+].map(im => ({ im, k: '', cap: '' }));
+
 const EXP = [
   ['Freelance Content Creator', 'Videographer, Photographer, Content Creation, Vlogging, Producing', 'Membuat dan mengolah konten visual berupa foto, video, vlog, serta dokumentasi kegiatan. Bertanggung jawab dalam proses pengambilan gambar, editing, penyusunan konsep konten, dan produksi materi visual untuk kebutuhan media sosial.'],
   ['Duta Qur’an Indonesia', 'Tim Media Lembaga', 'Mendukung kebutuhan publikasi dan dokumentasi lembaga melalui pembuatan konten media, pengelolaan materi visual, serta penyusunan konten untuk komunikasi digital.'],
@@ -143,6 +188,26 @@ $('#videoGrid').innerHTML = VIDEOS.map((v, i) => `
 $('#timeline').innerHTML = EXP.map(e => `
 <article class="tl glass rev"><h3>${e[0]}</h3><p class="role2">Role: ${e[1]}</p><p>${e[2]}</p></article>`).join('');
 
+// Logo & foto project
+$('#logoGrid').innerHTML = LOGOS.map(([p, n], i) =>
+  `<figure class="rev"><button data-g="logo" data-i="${i}" aria-label="Perbesar ${n}">${img(p, n)}</button><figcaption>${n}</figcaption></figure>`).join('');
+$('#photoGrid').innerHTML = gal(PHOTOS, 'photo', 'Foto project');
+
+// Dokumentasi: filter muncul hanya jika foto punya nama kegiatan (k) berbeda
+let docFilter = 'All';
+const visibleDocs = () => DOCS.filter(d => docFilter === 'All' || d.k === docFilter);
+function renderDocs() {
+  const tags = [...new Set(DOCS.map(d => d.k).filter(Boolean))];
+  $('#docFilters').innerHTML = tags.length > 1 ? ['All', ...tags].map(t => `<button class="${t === docFilter ? 'on' : ''}" data-df="${t}">${t === 'All' ? 'Semua' : t}</button>`).join('') : '';
+  const list = visibleDocs();
+  $('#docGrid').innerHTML = list.map((d, i) => `<figure class="rev in"><button data-g="doc" data-i="${i}" aria-label="Perbesar dokumentasi ${i + 1}">${img(d.im, 'Dokumentasi kerja ' + (i + 1))}</button>
+    ${d.k || d.cap ? `<figcaption>${d.k ? `<b>${d.k}</b>` : ''}${d.cap || ''}</figcaption>` : ''}</figure>`).join('');
+}
+$('#docFilters').addEventListener('click', e => {
+  const b = e.target.closest('[data-df]'); if (!b) return;
+  docFilter = b.dataset.df; renderDocs();
+});
+
 /* =====================================================
    FILTER PORTOFOLIO (transisi fade)
    ===================================================== */
@@ -166,7 +231,10 @@ const GROUPS = {
   social: () => SOCIAL.map(p => [p, 'Social Media Design']),
   poster: () => POSTER.map(p => [p, 'Poster & Banner Design']),
   id: () => IDS.map(w => [w.im[0], `${w.t}${w.y ? ' — ' + w.y : ''}`]),
-  ach: () => ACH.map(p => [p, ACH_CAP])
+  ach: () => ACH.map(p => [p, ACH_CAP]),
+  doc: () => visibleDocs().map(d => [d.im, [d.k, d.cap].filter(Boolean).join(' — ') || 'Dokumentasi kerja']),
+  logo: () => LOGOS.map(([p, n]) => [p, n]),
+  photo: () => PHOTOS.map(p => [p, 'Foto project'])
 };
 function openModal() { modal.hidden = false; document.body.style.overflow = 'hidden'; }
 function closeModal() { modal.hidden = true; mbody.innerHTML = ''; document.body.style.overflow = ''; }
@@ -227,6 +295,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
 }), { threshold: .12 });
 $$('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
 
+renderDocs();
 const links = $$('.menu a');
 const so = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
